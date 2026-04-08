@@ -1,0 +1,108 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 24px;
+    background: rgba(10, 10, 11, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .navbar__logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+  
+  .navbar__logo:hover { opacity: 0.7; }
+  
+  .navbar__logo-bracket {
+    color: var(--accent);
+  }
+  
+  .navbar__divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border-2);
+    margin: 0 20px;
+    flex-shrink: 0;
+  }
+  
+  .navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+  }
+  
+  .navbar__link {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-2);
+    letter-spacing: 0.08em;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    transition: color 0.15s, background 0.15s;
+  }
+  
+  .navbar__link:hover {
+    color: var(--text);
+    background: var(--bg-3);
+  }
+  
+  .navbar__link--active {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+  
+  .navbar__link--active:hover {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+  
+  .navbar__link-dot {
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  
+  .navbar__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  
+  .navbar__gh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius);
+    color: var(--text-2);
+    transition: color 0.15s, background 0.15s;
+  }
+  
+  .navbar__gh:hover {
+    color: var(--text);
+    background: var(--bg-3);
+  }

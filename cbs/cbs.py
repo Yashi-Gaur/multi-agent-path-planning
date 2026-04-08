@@ -495,8 +495,7 @@ class CBS(object):
             conflict_dict, conflict_type = self.env.get_first_conflict(P.solution, P) # NEW
             
             if not conflict_dict:
-                print("solution found ")
-                print(conflicts)
+                print("solution found", conflicts, file=sys.stderr)
                 return self.generate_plan(P.solution)
             conflicts += 1
             
@@ -532,19 +531,26 @@ class CBS(object):
             plan[agent] = path_dict_list
         return plan
 
-
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("param", help="input file containing map and obstacles")
-    parser.add_argument("output", help="output file with the schedule")
+    parser.add_argument("param", nargs='?', help="input file containing map and obstacles")
+    parser.add_argument("output", nargs='?', help="output file with the schedule")
     args = parser.parse_args()
 
-    # Read from input file
-    with open(args.param, 'r') as param_file:
+    # Read from file or stdin
+    if args.param:
+        with open(args.param, 'r') as param_file:
+            try:
+                param = yaml.load(param_file, Loader=yaml.FullLoader)
+            except yaml.YAMLError as exc:
+                print(exc)
+                return
+    else:
         try:
-            param = yaml.load(param_file, Loader=yaml.FullLoader)
+            param = yaml.load(sys.stdin, Loader=yaml.FullLoader)
         except yaml.YAMLError as exc:
             print(exc)
+            return
 
     dimension = param["map"]["dimensions"]
     obstacles = param["map"]["obstacles"]
@@ -556,16 +562,19 @@ def main():
     cbs = CBS(env)
     solution = cbs.search()
     if not solution:
-        print(" Solution not found" )
+        print("Solution not found", file=sys.stderr)
         return
 
-    # Write to output file
+    # Write to file or stdout
     output = dict()
     output["schedule"] = solution
     output["cost"] = env.compute_solution_cost(solution)
-    with open(args.output, 'w') as output_yaml:
-        yaml.safe_dump(output, output_yaml)
 
+    if args.output:
+        with open(args.output, 'w') as output_yaml:
+            yaml.safe_dump(output, output_yaml)
+    else:
+        yaml.safe_dump(output, sys.stdout)
 
 if __name__ == "__main__":
     main()   
