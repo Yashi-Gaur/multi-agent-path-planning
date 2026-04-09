@@ -39,7 +39,7 @@ export default function Navbar({ current, onNavigate }: NavbarProps) {
 
       <div className="navbar__right">
         <a
-          href="https://github.com"
+          href="https://github.com/Yashi-Gaur/multi-agent-path-planning"
           target="_blank"
           rel="noopener noreferrer"
           className="navbar__gh"
